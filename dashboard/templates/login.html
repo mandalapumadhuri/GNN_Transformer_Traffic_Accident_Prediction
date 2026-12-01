@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Account | RoadSafe AI — Traffic Accident Prediction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-dark auth-page-body">
+  <div class="auth-shell">
+    <div class="auth-left-panel">
+      <div class="auth-brand">
+        <div class="logo">
+          <div class="radar-sweep"></div>
+          <span>🚦</span>
+        </div>
+        <div>
+          <div class="brand-badge">AUTONOMOUS SAFETY OS v2.4</div>
+          <h1>ROADSAFE <span class="gradient-text">AI</span></h1>
+          <p>Real-Time Traffic Accident Risk Prediction &amp; Spatial Intelligence</p>
+        </div>
+      </div>
+
+      <div class="auth-hero-copy">
+        <span class="auth-pill">● GCN + TRANSFORMER + XGBOOST PIPELINE</span>
+        <h2>Predict High-Risk Corridors Before Collisions Occur.</h2>
+        <p>Create your operator account to access live vehicle telemetry, traveling blackspot radar, XAI explanations, and safer route optimization across 20,000+ analyzed road records.</p>
+      </div>
+
+      <div class="auth-stats-row">
+        <div class="auth-stat-box">
+          <strong>94.0%</strong>
+          <span>Model Accuracy</span>
+        </div>
+        <div class="auth-stat-box">
+          <strong>20,000</strong>
+          <span>Accident Records</span>
+        </div>
+        <div class="auth-stat-box">
+          <strong>128-D</strong>
+          <span>Spatial-Temporal Fusion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card-wrap">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="auth-pill">OPERATOR ONBOARDING</span>
+          <h3>Create Account</h3>
+          <p>Register your credentials to launch the RoadSafe AI Command Dashboard.</p>
+        </div>
+
+        {% if error %}
+        <div class="auth-error" role="alert">
+          <span>⚠️</span>
+          <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <!-- CREATE ACCOUNT FORM -->
+        <form method="post" action="{{ url_for('register') }}" class="auth-form" id="registerForm">
+          <input type="hidden" name="next" value="{{ next_url or '/' }}">
+
+          <div class="auth-field">
+            <label for="regFullName">Full Name</label>
+            <input type="text" id="regFullName" name="full_name" value="{{ form_data.full_name if form_data else '' }}" placeholder="e.g. Aarav Sharma" required>
+          </div>
+
+          <div class="auth-field-row">
+            <div class="auth-field">
+              <label for="regUsername">Username</label>
+              <input type="text" id="regUsername" name="username" value="{{ form_data.username if form_data else '' }}" placeholder="min 3 chars" minlength="3" required>
+            </div>
+            <div class="auth-field">
+              <label for="regRole">Access Role</label>
+              <select id="regRole" name="role">
+                <option value="Driver" {% if form_data and form_data.role == 'Driver' %}selected{% endif %}>Driver / Operator</option>
+                <option value="Analyst" {% if form_data and form_data.role == 'Analyst' %}selected{% endif %}>Safety Analyst</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" name="email" value="{{ form_data.email if form_data else '' }}" placeholder="operator@domain.com" required>
+          </div>
+
+          <div class="auth-field-row">
+            <div class="auth-field">
+              <label for="regPassword">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="regPassword" name="password" placeholder="min 6 chars" minlength="6" required>
+                <button type="button" class="toggle-pass-btn" data-target="regPassword" aria-label="Toggle password visibility">👁️</button>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="regConfirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="regConfirm" name="confirm_password" placeholder="repeat password" minlength="6" required>
+                <button type="button" class="toggle-pass-btn" data-target="regConfirm" aria-label="Toggle confirm password visibility">👁️</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-submit-btn">CREATE ACCOUNT &amp; LAUNCH DASHBOARD →</button>
+        </form>
+
+        <div class="auth-footer-note">
+          <span>🔒 Protected by salted password hashing &amp; HTTP-only session cookies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll(".toggle-pass-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+  </script>
+</body>
+</html>
